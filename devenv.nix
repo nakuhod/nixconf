@@ -5,6 +5,6 @@
 
 {
   packages = [ pkgs.nixfmt ];
-  env.GREET = "nix";
+  env.IN_DEVENV_SHELL = "devenv nix";
   languages.nix.enable = true;
 }

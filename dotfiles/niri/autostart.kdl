@@ -1,0 +1,7 @@
+spawn-sh-at-startup "foot --server"
+spawn-sh-at-startup "emacs --daemon"
+spawn-at-startup "noctalia"
+spawn-at-startup "kclockd"
+spawn-sh-at-startup "systemctl --user restart openrgb.service"
+spawn-sh-at-startup "wl-paste --type text --watch cliphist store"
+spawn-sh-at-startup "wl-paste --type image --watch cliphist store"

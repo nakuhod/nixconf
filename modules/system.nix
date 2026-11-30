@@ -26,13 +26,6 @@
     playerctl
   ];
 
-  # rsync daemon
-  services.rsyncd = {
-    enable = true;
-    port = 873;
-    socketActivated = true;
-  };
-
   # Sound
   services.pipewire = {
     enable = true;
@@ -46,9 +39,6 @@
   time.timeZone = "Europe/Istanbul";
   i18n.defaultLocale = "en_GB.UTF-8";
   networking = {
-    firewall = {
-      allowedTCPPorts = [ 873 ]; # 873 - rsyncd
-    };
     networkmanager.enable = true;
   };
   programs.nm-applet.enable = true;

@@ -40,7 +40,7 @@ hl.bind(main_mod .. " + B", hl.dsp.exec_cmd(browser))
 hl.bind(main_mod .. " + D", hl.dsp.exec_cmd(file_manager))
 hl.bind(main_mod .. " + E", hl.dsp.exec_cmd(emacs))
 hl.bind(main_mod .. " + slash", hl.dsp.exec_cmd(clipboard_panel))
-hl.bind(main_mod .. " + SPACE", hl.dsp.exec_cmd(app_launcher))
+hl.bind("ALT + SPACE", hl.dsp.exec_cmd(app_launcher))
 
 -- Layout
 --- Focus window
@@ -92,11 +92,11 @@ hl.workspace_rule({ workspace = "special:terminalScratchpad", on_created_empty =
 hl.bind(main_mod .. " + S", hl.dsp.workspace.toggle_special("terminalScratchpad"))
 hl.bind(main_mod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:terminalScratchpad" }))
 
-hl.on("window.open", function(w)
-    if w.class == "footclient_created_on_empty" then
-        hl.dsp.focus({ window = w })
-    end
-end)
+-- hl.on("window.open", function(w)
+--     if w.class == "footclient_created_on_empty" then
+--         hl.dsp.focus({ window = w })
+--     end
+-- end)
 
 -- Move/resize windows with main_mod + LMB/RMB and dragging
 hl.bind(main_mod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })

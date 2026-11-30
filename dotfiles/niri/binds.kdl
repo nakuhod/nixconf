@@ -1,0 +1,136 @@
+binds {
+    // Overview.
+    Mod+O repeat=false hotkey-overlay-title="Toggle overview" { toggle-overview; }
+
+    // System.
+    Mod+Shift+Q hotkey-overlay-title="Exit niri session" { quit; }
+
+    // Shell.
+    Alt+Space               hotkey-overlay-title="Launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+    Mod+Slash               hotkey-overlay-title="Clipboard History" { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }
+
+    // Apps.
+    Mod+Return           hotkey-overlay-title="Terminal" { spawn "footclient"; }
+    Mod+D                hotkey-overlay-title="File manager" { spawn "thunar"; }
+    Mod+B                hotkey-overlay-title="Browser" { spawn "librewolf"; }
+    Mod+E                hotkey-overlay-title="Emacs" { spawn "emacsclient" "-c"; }
+
+    // Window and column behavior.
+    Mod+C repeat=false hotkey-overlay-title="Close window" { close-window; }
+
+    Mod+Q      hotkey-overlay-title="Center column" { center-column; }
+
+    Mod+V      hotkey-overlay-title="Toggle floating window" { toggle-window-floating; }
+    Mod+Alt+V hotkey-overlay-title="Switch focus between floating and tiling"{ switch-focus-between-floating-and-tiling; }
+
+    Mod+T hotkey-overlay-title="Toggle tabbed column" { toggle-column-tabbed-display; }
+
+    Mod+BracketLeft  hotkey-overlay-title="Move focused window in and out of column to the left" { consume-or-expel-window-left; }
+    Mod+BracketRight hotkey-overlay-title="Move focused window in and out of column to the right" { consume-or-expel-window-right; }
+
+    // Window and column sizes.
+    Mod+F       hotkey-overlay-title="Maximize column" { maximize-column; }
+    Mod+Shift+F hotkey-overlay-title="Full screen window" { fullscreen-window; }
+    Mod+Ctrl+F  hotkey-overlay-title="Fill empty column space" { expand-column-to-available-width; }
+
+    Mod+R       hotkey-overlay-title="Cycle preset widths" { switch-preset-column-width; }
+    Mod+Shift+R hotkey-overlay-title="Cycle preset heights" { switch-preset-window-height; }
+    Mod+Ctrl+R  hotkey-overlay-title="Reset window height" { reset-window-height; }
+
+    Mod+Equal       hotkey-overlay-title="Increase column width" { set-column-width "+10%"; }
+    Mod+Minus       hotkey-overlay-title="Decrease column width" { set-column-width "-10%"; }
+    Mod+Shift+Equal hotkey-overlay-title="Increase window height" { set-window-height "+10%"; }
+    Mod+Shift+Minus hotkey-overlay-title="Decrease window height" { set-window-height "-10%"; }
+
+    // Window and column movement.
+
+    Mod+H     hotkey-overlay-title="Focus column left" { focus-column-left; }
+    Mod+J     hotkey-overlay-title="Focus column down" { focus-window-down; }
+    Mod+K     hotkey-overlay-title="Focus column up" { focus-window-up; }
+    Mod+L     hotkey-overlay-title="Focus column down" { focus-column-right; }
+
+    Mod+Shift+H     hotkey-overlay-title="Move column left" { move-column-left; }
+    Mod+Shift+J     hotkey-overlay-title="Move column down" { move-window-down; }
+    Mod+Shift+K     hotkey-overlay-title="Move column up" { move-window-up; }
+    Mod+Shift+L     hotkey-overlay-title="Move column down" { move-column-right; }
+
+    Mod+G              hotkey-overlay-title="Focus first column" { focus-column-first; }
+    Mod+SemiColon      hotkey-overlay-title="Focus last column" { focus-column-last; }
+    Mod+Shift+G         hotkey-overlay-title="Move column to first" { move-column-to-first; }
+    Mod+Shift+SemiColon hotkey-overlay-title="Move column to last" { move-column-to-last; }
+
+    Mod+WheelScrollUp           hotkey-overlay-title="Focus column right" { focus-column-right; }
+    Mod+WheelScrollDown         hotkey-overlay-title="Focus column left" { focus-column-left; }
+    Mod+Ctrl+WheelScrollUp      hotkey-overlay-title="Move column right" { move-column-right; }
+    Mod+Ctrl+WheelScrollDown    hotkey-overlay-title="Move column left" { move-column-left; }
+
+    // Multiple monitor window and column movement.
+    Mod+Comma               hotkey-overlay-title="Focus left monitor" { focus-monitor-left; }
+    Mod+Period              hotkey-overlay-title="Focus right monitor" { focus-monitor-right; }
+    Mod+Shift+Comma         hotkey-overlay-title="Move column to left monitor" { move-column-to-monitor-left; }
+    Mod+Shift+Period        hotkey-overlay-title="Move column to right monitor" { move-column-to-monitor-right; }
+
+    // Workspaces.
+    Mod+N               hotkey-overlay-title="Focus next workspace" { focus-workspace-down; }
+    Mod+P               hotkey-overlay-title="Focus previous workspace" { focus-workspace-up; }
+    Mod+Shift+N          hotkey-overlay-title="Move column to next workspace" { move-column-to-workspace-down; }
+    Mod+Shift+P          hotkey-overlay-title="Move column to previous workspace" { move-column-to-workspace-up; }
+    Mod+Ctrl+N         hotkey-overlay-title="Move workspace down" { move-workspace-down; }
+    Mod+Ctrl+P         hotkey-overlay-title="Move workspace up" { move-workspace-up; }
+
+    Mod+1 hotkey-overlay-title="Focus workspace (1-9)" { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+
+    Mod+Shift+1 hotkey-overlay-title="Move window to workspace (1-9)" { move-window-to-workspace 1; }
+    Mod+Shift+2 { move-window-to-workspace 2; }
+    Mod+Shift+3 { move-window-to-workspace 3; }
+    Mod+Shift+4 { move-window-to-workspace 4; }
+    Mod+Shift+5 { move-window-to-workspace 5; }
+    Mod+Shift+6 { move-window-to-workspace 6; }
+    Mod+Shift+7 { move-window-to-workspace 7; }
+    Mod+Shift+8 { move-window-to-workspace 8; }
+    Mod+Shift+9 { move-window-to-workspace 9; }
+
+    Mod+Ctrl+1 hotkey-overlay-title="Move column to workspace (1-9)" { move-column-to-workspace 1; }
+    Mod+Ctrl+2 { move-column-to-workspace 2; }
+    Mod+Ctrl+3 { move-column-to-workspace 3; }
+    Mod+Ctrl+4 { move-column-to-workspace 4; }
+    Mod+Ctrl+5 { move-column-to-workspace 5; }
+    Mod+Ctrl+6 { move-column-to-workspace 6; }
+    Mod+Ctrl+7 { move-column-to-workspace 7; }
+    Mod+Ctrl+8 { move-column-to-workspace 8; }
+    Mod+Ctrl+9 { move-column-to-workspace 9; }
+
+    // Apps such as remote-desktop clients and software KVM switches may request
+    // that niri stops processing the keyboard shortcuts defined here so they
+    // may, for example, forward the key presses as-is to a remote machine.
+    // It's a good idea to bind an escape hatch to toggle the inhibitor, so a
+    // buggy application can't hold your session hostage.
+    //
+    // allow-inhibiting=false can be applied to other binds as well, which
+    // ensures niri always processes them, even when an inhibitor is active.
+    Mod+Escape allow-inhibiting=false hotkey-overlay-title="Always process even with inhibitor" { toggle-keyboard-shortcuts-inhibit; }
+
+    // Media control.
+    XF86AudioRaiseVolume allow-when-locked=true hotkey-overlay-title="Raise volume" { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.05+"; }
+    XF86AudioLowerVolume allow-when-locked=true hotkey-overlay-title="Lower volume" { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.05-"; }
+    XF86AudioMute        allow-when-locked=true hotkey-overlay-title="Mute playback" { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+    Mod+F11              allow-when-locked=true hotkey-overlay-title="Mute playback" { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+    XF86AudioMicMute     allow-when-locked=true hotkey-overlay-title="Mute microphone"{ spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+
+    XF86AudioPlay       allow-when-locked=true hotkey-overlay-title="Play / pause track" { spawn "playerctl" "play-pause"; }
+    Mod+F12             allow-when-locked=true hotkey-overlay-title="Play / pause track" { spawn "playerctl" "play-pause"; }
+    XF86AudioStop       allow-when-locked=true hotkey-overlay-title="Stop track" { spawn "playerctl" "stop"; }
+    XF86AudioPrev       allow-when-locked=true hotkey-overlay-title="Previous track" { spawn "playerctl" "previous"; }
+    XF86AudioNext       allow-when-locked=true hotkey-overlay-title="Next track" { spawn "playerctl" "next"; }
+
+    XF86MonBrightnessUp   allow-when-locked=true hotkey-overlay-title="Increase brightness" { spawn "brightnessctl" "--class=backlight" "set" "+5%"; }
+    XF86MonBrightnessDown allow-when-locked=true hotkey-overlay-title="Decrease brightness" { spawn "brightnessctl" "--class=backlight" "set" "5%-"; }
+}

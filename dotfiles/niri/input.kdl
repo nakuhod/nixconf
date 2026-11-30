@@ -1,0 +1,34 @@
+input {
+    keyboard {
+        xkb {
+            // Turn caps lock into escape.
+            options "caps:escape"
+        }
+    }
+
+    touchpad {
+        // Tapping anywhere registers a left click.
+        tap
+
+        // Inverted scrolling.
+        natural-scroll
+
+        // Disable acceleration.
+        accel-profile "flat"
+    }
+
+    mouse {
+        // Disable acceleration.
+        accel-profile "flat"
+
+        // Faster scrolling with the mouse wheel.
+        scroll-factor 2.0
+    }
+}
+
+cursor {
+    xcursor-theme "capitaine-cursors"
+    xcursor-size 24
+    hide-when-typing
+    hide-after-inactive-ms 5000
+}

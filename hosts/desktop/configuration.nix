@@ -5,7 +5,7 @@
     ./hardware-configuration.nix
 
     ../../modules/system.nix
-    ../../modules/de.nix
+    ../../modules/niri.nix
     ../../modules/nvidia.nix
     ../../modules/terminal.nix
     ../../modules/packages.nix
@@ -27,7 +27,7 @@
   # User
   users.users.dogukan = {
     isNormalUser = true;
-    shell = pkgs.zsh;
+    shell = pkgs.bash;
     extraGroups = [
       "wheel"
       "networkmanager"

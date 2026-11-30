@@ -6,7 +6,7 @@
 
     ../../modules/system.nix
     ../../modules/nvidia.nix
-    ../../modules/de.nix
+    ../../modules/hyprland.nix
     ../../modules/terminal.nix
     ../../modules/packages.nix
   ];
@@ -20,7 +20,7 @@
   # User
   users.users.dogukan = {
     isNormalUser = true;
-    shell = pkgs.zsh;
+    shell = pkgs.bash;
     extraGroups = [
       "wheel"
       "networkmanager"

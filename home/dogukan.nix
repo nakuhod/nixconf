@@ -9,10 +9,12 @@ let
   dotfiles = "${config.home.homeDirectory}/${repo_name}/dotfiles";
   create_symlink = path: config.lib.file.mkOutOfStoreSymlink path;
   configs = {
+    foot = "foot";
     ghostty = "ghostty";
     hypr = "hypr";
-    nvim = "nvim";
+    niri = "niri";
     noctalia = "noctalia";
+    nvim = "nvim";
     xfce4 = "xfce4";
   };
 in
@@ -24,7 +26,9 @@ in
   home.homeDirectory = "/home/dogukan";
   home.stateVersion = "26.05";
 
+  programs.foot.enable = true;
   programs.neovim.defaultEditor = true;
+
   programs.tmux = {
     enable = true;
     plugins = [ pkgs.tmuxPlugins.resurrect ];
@@ -43,6 +47,7 @@ in
     gcc
     gnumake
     neovim
+    tree-sitter
     ripgrep
   ];
 

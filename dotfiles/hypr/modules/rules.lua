@@ -15,9 +15,7 @@ hl.window_rule({
         workspace = "special:terminalScratchpad"
     },
     opacity = "0.6 override 0.5 override 0.4 override",
-    focus_on_activate = true
 })
-
 
 hl.window_rule({
     name = "Handle on_created_empty behavior",
@@ -25,7 +23,6 @@ hl.window_rule({
         initial_class = "footclient_created_on_empty"
     },
     workspace = "special:terminalScratchpad",
-    no_initial_focus = false,
 })
 
 hl.window_rule({

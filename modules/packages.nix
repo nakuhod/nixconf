@@ -10,6 +10,12 @@
     enableEarlyBootBlocking = false;
   };
 
+  programs.wireshark = with pkgs; {
+    enable = true;
+    package = wireshark;
+    dumpcap.enable = true;
+  };
+
   environment.systemPackages = with pkgs; [
     awww
     blanket

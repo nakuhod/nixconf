@@ -60,6 +60,7 @@ local diagnostics_signs = {
 }
 
 vim.diagnostic.config({
+    severity_sort = true,
     signs = {
         text = {
             [vim.diagnostic.severity.ERROR] = diagnostics_signs.Error,
