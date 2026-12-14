@@ -97,7 +97,7 @@ prompt-init() {
 
 	# get host info only once
 	local uname=$(uname | tr '[:upper:]' '[:lower:]')
-    local shell_name=${IN_DEVENV_SHELL:-${IN_NIX_SHELL:-${SHELL##*/} \\v}}
+    local shell_name=${IN_NIX_SHELL:-${SHELL##*/} \\v}
 
 	# Construct the prompt:
 	# [(exit code)] <user> - <hostname> <shellname> <cwd> [git branch] <$|#>

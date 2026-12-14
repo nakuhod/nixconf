@@ -6,8 +6,10 @@
 
   services.mullvad-vpn = {
     enable = true;
-    package = pkgs.mullvad-vpn;
     enableEarlyBootBlocking = false;
+    gui = {
+        enable = true;
+    };
   };
 
   programs.wireshark = with pkgs; {
@@ -29,11 +31,6 @@
     obs-studio
     openvpn
     ungoogled-chromium
-    (tomato-c.overrideAttrs (old: {
-      patches = (old.patches or [ ]) ++ [
-        ./patches/tomato-config.patch
-      ];
-    }))
     (emacsWithPackagesFromUsePackage {
       package = pkgs.emacs;
       config = ../dotfiles/emacs/config.el;
