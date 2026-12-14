@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Best bashrc in history
+# Heavily inspired(almost copy-paste) by Dave "@bahamas10" Eddy
 #
 
 # If not running interactively, don't do anything
@@ -14,10 +14,6 @@ HISTSIZE=5000
 HISTFILESIZE=5000
 
 # Shell Options
-shopt -s autocd
-shopt -s cdspell
-shopt -s checkwinsize
-shopt -s dirspell
 shopt -s extglob
 
 # Aliases
@@ -31,55 +27,47 @@ alias lsla='eza -la1'
 grep --color=auto < /dev/null &>/dev/null &&
     alias grep='grep --color=auto'
 
+# because `master` is sometimes `main` (or others), these must be functions.
+gmb() { # git main branch
+	local main
+	main=$(git symbolic-ref --short refs/remotes/origin/HEAD)
+	main=${main#origin/}
+	[[ -n $main ]] || return 1
+	echo "$main"
+}
+# show the diff from inside a branch to the main branch
+gbd() { # git branch diff
+	local mb
+	mb=$(gmb) || return 1
+	git diff "$mb..HEAD"
+}
+# # Open the current path or file in GitHub
+gho() {
+	local file=$1
+	local remote=${2:-origin}
 
+	# get the git root dir, branch, and remote URL
+	local gr=$(git rev-parse --show-toplevel)
+	local branch=$(git rev-parse --abbrev-ref HEAD)
+	local url=$(git config --get "remote.$remote.url")
 
-# -- Git Aliases
-# alias nb='git checkout -b "$USER-$(date +%s)"' # new branch
-# alias ga='git add . --all'
-# alias gb='git branch'
-# alias gc='git clone'
-# alias gci='git commit -a'
-# alias gco='git checkout'
-# alias gd="git diff ':!*lock'"
-# alias gdf='git diff' # git diff (full)
-# alias gi='git init'
-# alias gl='git log'
-# alias gp='git push origin HEAD'
-# alias gr='git rev-parse --show-toplevel' # git root
-# alias gs='git status'
-# alias gt='git tag'
-# alias gu='git pull' # gu = git update
+	[[ -n $gr && -n $branch && -n $remote ]] || return 1
 
-# # because `master` is sometimes `main` (or others), these must be functions.
-# gmb() { # git main branch
-# 	local main
-# 	main=$(git symbolic-ref --short refs/remotes/origin/HEAD)
-# 	main=${main#origin/}
-# 	[[ -n $main ]] || return 1
-# 	echo "$main"
-# }
-#
-# # show the diff from inside a branch to the main branch
-# gbd() { # git branch diff
-# 	local mb
-# 	mb=$(gmb) || return 1
-# 	git diff "$mb..HEAD"
-# }
-#
-# # checkout the main branch and update it
-# gcm() { # git checkout $main
-# 	local mb
-# 	mb=$(gmb) || return 1
-# 	git checkout "$mb" && git pull
-# }
-#
-# # merge the main branch into our branch
-# gmm() { # git merge $main
-# 	local mb
-# 	mb=$(gmb) || return 1
-# 	git merge "$mb"
-# }
-#
+	# construct the path
+	local path=${PWD/#$gr/}
+	[[ -n $file ]] && path+=/$file
+
+	# extract the username and repo name
+	local a
+	IFS=:/ read -r -a a <<< "$url"
+	local len=${#a[@]}
+	local user=${a[len-2]}
+	local repo=${a[len-1]%.git}
+
+	url="https://github.com/$user/$repo/tree/$branch$path"
+	echo "$url"
+	xdg-open "$url"
+}
 nsh() {
   if (( $# != 1 )); then
     echo 'Usage: nsh <package_name>'
@@ -112,7 +100,7 @@ prompt-init() {
     local shell_name=${IN_DEVENV_SHELL:-${IN_NIX_SHELL:-${SHELL##*/} \\v}}
 
 	# Construct the prompt:
-	# [(exit code)] <user> - <hostname> <uname> <cwd> [git branch] <$|#>
+	# [(exit code)] <user> - <hostname> <shellname> <cwd> [git branch] <$|#>
 	PS1=''
 
 	# exit code of last process
@@ -163,7 +151,7 @@ PROMPT_COMMAND=prompt-update
 PROMPT_DIRTRIM=6
 
 prompt-init
-prompt-set-theme 129
+prompt-set-theme 70
 
 # -- Useful functions
 
@@ -176,33 +164,6 @@ colors() {
 	printf '\e[0m'
 }
 
-# # Open the current path or file in GitHub
-gho() {
-	local file=$1
-	local remote=${2:-origin}
-
-	# get the git root dir, branch, and remote URL
-	local gr=$(git rev-parse --show-toplevel)
-	local branch=$(git rev-parse --abbrev-ref HEAD)
-	local url=$(git config --get "remote.$remote.url")
-
-	[[ -n $gr && -n $branch && -n $remote ]] || return 1
-
-	# construct the path
-	local path=${PWD/#$gr/}
-	[[ -n $file ]] && path+=/$file
-
-	# extract the username and repo name
-	local a
-	IFS=:/ read -r -a a <<< "$url"
-	local len=${#a[@]}
-	local user=${a[len-2]}
-	local repo=${a[len-1]%.git}
-
-	url="https://github.com/$user/$repo/tree/$branch$path"
-	echo "$url"
-	xdg-open "$url"
-}
 
 # Platform-independent interfaces
 

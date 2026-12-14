@@ -3,6 +3,12 @@ let
   shell_scripts = import ./submodules/shell_scripts.nix { inherit pkgs; };
 in
 {
+  # just another nixos quirk
+  environment.shellAliases = {
+    l = null;
+    ll = null;
+    ls = null;
+  };
   environment.variables = {
     EDITOR = "nvim";
     VISUAL = "nvim";
@@ -16,6 +22,7 @@ in
   environment.etc.".bashrc_global".source = ../dotfiles/bash/.bashrc;
   programs.bash = {
     enable = true;
+    enableLsColors = false;
     promptInit = "";
     interactiveShellInit = ''
       . /etc/.bashrc_global

@@ -27,7 +27,6 @@
   # User
   users.users.dogukan = {
     isNormalUser = true;
-    shell = pkgs.bash;
     extraGroups = [
       "wheel"
       "networkmanager"

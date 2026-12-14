@@ -10,52 +10,48 @@ sound_volume = 0.5
 volume_change_sound = ""
 
 [backdrop]
-blur_intensity = 0.5
-enabled = false
-tint_intensity = 0.30000001192092896
+enabled = true
+blur_intensity = 0.3
+tint_intensity = 0.2
 
 [bar]
 order = [ "default" ]
 
     [bar.default]
+    enabled = true
+    start = [ "clock", "spacer_left", "screenshot", "caffeine", "notifications","nightlight" ]
+    center = [ "workspaces" ]
+    end = [ "tray", "spacer_right", "bluetooth", "network", "brightness", "battery", "volume", "session" ]
     auto_hide = false
+    smart_auto_hide = false
     background_opacity = 1.0
     border = "outline"
     border_width = 0.0
-    capsule = false
+    capsule = true
     capsule_fill = "surface_variant"
     capsule_group = []
     capsule_opacity = 1.0
-    capsule_padding = 6.0
-    capsule_radius = 0.0
-    capsule_thickness = 0.75999999046325684
-    center = [ "workspaces" ]
+    capsule_padding = 3.0
+    capsule_radius = 0
+    capsule_thickness = 0.6666667
     concave_edge_corners = true
     contact_shadow = false
-    enabled = true
-    end = [ "tray", "spacer_right", "notifications", "bluetooth", "network", "brightness", "battery", "volume", "session" ]
     font_scale = 1.0
     font_weight = 500
     hover_highlight = true
     layer = "top"
-    margin_edge = 4
-    margin_ends = 8
-    margin_opposite_edge = 4
-    padding = 14
+    margin_edge = 0
+    margin_ends = 4
+    margin_opposite_edge = 0
+    padding = 5
     panel_overlap = 1
-    position = "top"
+    position = "bottom"
     radius = 0
-    radius_bottom_left = 0
-    radius_bottom_right = 0
-    radius_top_left = 0
-    radius_top_right = 0
     reserve_space = true
-    scale = 1.1000000238418579
+    scale = 1
     shadow = true
     show_on_workspace_switch = true
-    smart_auto_hide = false
-    start = [ "clock", "spacer_left", "screenshot", "caffeine" ]
-    thickness = 30
+    thickness = 25
     widget_spacing = 8
 
         [bar.default.dead_zone]
@@ -84,7 +80,7 @@ sidebar_section = "none"
 width = 800
 
     [control_center.calendar]
-    show_events_card = true
+    show_events_card = false
     show_week_numbers = true
 
     [[control_center.shortcuts]]
@@ -108,11 +104,14 @@ width = 800
 [desktop_widgets]
 enabled = false
 schema_version = 2
+widget_order = []
 
     [desktop_widgets.grid]
     cell_size = 16
     major_interval = 4
     visible = true
+
+    [desktop_widgets.widget]
 
 [dock]
 active_monitor_only = false
@@ -196,7 +195,7 @@ enabled = false
 
 [idle]
 behavior_order = [ "lock" ]
-pre_action_fade_seconds = 0.0
+pre_action_fade_seconds = 0
 
     [idle.behavior.lock]
     action = "lock"
@@ -340,14 +339,14 @@ show_actions = true
 show_app_name = true
 
 [osd]
-background_opacity = 1.0
+background_opacity = 0.99999997764825821
 border = true
 enabled = true
 monitors = []
 offset_x = 20
-offset_y = 8
+offset_y = 20
 orientation = "horizontal"
-position = "top_center"
+position = "bottom_center"
 position_vertical = "top_left"
 scale = 1.0
 
@@ -368,15 +367,11 @@ scale = 1.0
     volume_output = true
     wifi = true
 
-[plugin_settings."noctalia/timer"]
-panel_placement = "floating"
-
 [plugins]
 auto_update = "none"
 enabled = []
 
     [[plugins.source]]
-    enabled = true
     kind = "git"
     location = "https://github.com/noctalia-dev/official-plugins"
     name = "official"
@@ -409,7 +404,7 @@ launch_apps_as_systemd_services = false
 launch_apps_custom_command = ""
 niri_overview_type_to_launch_enabled = false
 offline_mode = true
-panel_anchor_bar = "default"
+#panel_anchor_bar = "default"
 password_style = "default"
 polkit_agent = false
 popup_borders = true
@@ -604,7 +599,7 @@ swap_pct_critical_threshold = 80.0
 [theme]
 builtin = "Noctalia"
 community_palette = "Oxocarbon"
-custom_palette = ""
+custom_palette = "kanagawa-dragon"
 mode = "dark"
 pure_black_dark = false
 shell_mode = "follow"
@@ -636,6 +631,18 @@ transition_on_startup = true
     order = "random"
     recursive = true
 
+    [wallpaper.default]
+    path = "/home/dogukan/pictures/wallpapers/dark/milkyway.png"
+
+    [wallpaper.last]
+    path = "/home/dogukan/pictures/wallpapers/dark/milkyway.png"
+
+    [wallpaper.monitors.DP-2]
+    path = "/home/dogukan/pictures/wallpapers/dark/milkyway.png"
+
+    [wallpaper.monitors.HDMI-A-1]
+    path = "/home/dogukan/pictures/wallpapers/dark/milkyway.png"
+
 [weather]
 effects = true
 enabled = false
@@ -650,8 +657,8 @@ title_scroll = "none"
 type = "active_window"
 
 [widget.clock]
-type = "clock"
 format = "{:%a %e%t%H:%M}"
+type = "clock"
 
     [widget.clock.actions]
     middle = "none"
@@ -659,6 +666,18 @@ format = "{:%a %e%t%H:%M}"
 [widget.control-center]
 glyph = "snowflake"
 type = "control-center"
+
+[widget.tray]
+colorize_icons = false
+hidden = ["nm-applet", "blueman"]
+hide_passive = true
+drawer = true
+glyph_position = "before"
+drawer_columns = 3
+drawer_item_size = 20
+drawer_background_opacity = 0.85
+detached_panel = false
+icon_type = "symbolic"
 
 [widget.cpu]
 stat = "cpu_usage"

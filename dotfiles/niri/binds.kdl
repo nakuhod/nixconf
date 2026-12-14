@@ -6,8 +6,9 @@ binds {
     Mod+Shift+Q hotkey-overlay-title="Exit niri session" { quit; }
 
     // Shell.
-    Alt+Space               hotkey-overlay-title="Launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+    Mod+M               hotkey-overlay-title="Launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
     Mod+Slash               hotkey-overlay-title="Clipboard History" { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }
+    Mod+F2                  hotkey-overlay-title="Audio Panel" { spawn "noctalia" "msg" "panel-toggle" "control-center" "audio"; }
 
     // Apps.
     Mod+Return           hotkey-overlay-title="Terminal" { spawn "footclient"; }

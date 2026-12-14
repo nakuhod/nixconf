@@ -3,6 +3,8 @@ return {
         "clangd"
     },
     root_markers = {
+        '.editorconfig',
+        '.clang-format',
         '.clangd',
         'meson.build',
         'Makefile',

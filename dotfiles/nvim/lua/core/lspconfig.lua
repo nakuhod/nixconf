@@ -1,12 +1,13 @@
 vim.lsp.enable({
-    "lua_ls",
-    "ts_ls",
-    "nixd",
-    "gopls",
+    "bashls",
     "clangd",
+    "gopls",
     "jsonls",
+    "lua_ls",
+    "nixd",
     "omnisharp",
     "rust-analyzer",
+    "ts_ls",
 }, true)
 
 vim.api.nvim_create_autocmd('LspAttach', {

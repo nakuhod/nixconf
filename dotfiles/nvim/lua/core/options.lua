@@ -53,10 +53,14 @@ vim.o.splitright = true                           -- Open new split on right
 vim.o.splitbelow = true                           -- Open new split on below
 -- Diagnostics
 local diagnostics_signs = {
-    Error = "",
-    Warn = "",
-    Hint = "",
-    Info = "",
+    -- Error = "",
+    -- Warn = "",
+    -- Hint = "",
+    -- Info = "",
+    Error = "E",
+    Warn = "W",
+    Hint = "H",
+    Info = "I",
 }
 
 vim.diagnostic.config({

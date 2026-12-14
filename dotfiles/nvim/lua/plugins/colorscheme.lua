@@ -1,8 +1,8 @@
 return {
-    "rebelot/kanagawa.nvim",
+    "Shatur/neovim-ayu",
     lazy = false,
     priority = 1000,
     config = function()
-        vim.cmd("colorscheme kanagawa-dragon")
+        vim.cmd("colorscheme ayu-dark")
     end,
 }
