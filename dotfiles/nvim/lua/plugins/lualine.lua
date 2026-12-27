@@ -49,7 +49,7 @@ return {
                 lualine_x = {
                     'filetype'
                 },
-                lualine_y = { 'location', 'selectioncount' },
+                lualine_y = { 'selectioncount', 'location','progress'},
                 lualine_z = { 'lsp_status' }
             },
             inactive_sections = {

@@ -151,7 +151,7 @@ PROMPT_COMMAND=prompt-update
 PROMPT_DIRTRIM=6
 
 prompt-init
-prompt-set-theme 70
+prompt-set-theme 220
 
 # -- Useful functions
 

@@ -11,10 +11,13 @@ binds {
     Mod+F2                  hotkey-overlay-title="Audio Panel" { spawn "noctalia" "msg" "panel-toggle" "control-center" "audio"; }
 
     // Apps.
-    Mod+Return           hotkey-overlay-title="Terminal" { spawn "footclient"; }
-    Mod+D                hotkey-overlay-title="File manager" { spawn "thunar"; }
-    Mod+B                hotkey-overlay-title="Browser" { spawn "librewolf"; }
-    Mod+E                hotkey-overlay-title="Emacs" { spawn "emacsclient" "-c"; }
+    Mod+Return                 hotkey-overlay-title="Terminal" { spawn "footclient"; }
+    Mod+D                      hotkey-overlay-title="File manager" { spawn "thunar"; }
+    Mod+B                      hotkey-overlay-title="Browser" { spawn "librewolf"; }
+    Mod+E                      hotkey-overlay-title="Emacs" { spawn "emacsclient" "-c"; }
+    Mod+Shift+E hotkey-overlay-title="Emacs (scratch buffer)" {
+        spawn-sh "emacsclient -c -e '(switch-to-buffer (get-buffer-create \"*untitled*\"))'"
+    }
 
     // Window and column behavior.
     Mod+C repeat=false hotkey-overlay-title="Close window" { close-window; }

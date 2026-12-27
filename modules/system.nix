@@ -10,14 +10,18 @@
     "root"
     "@wheel"
   ];
-  services.greetd = {
+  services.displayManager.noctalia-greeter = {
     enable = true;
     settings = {
-      default_session = {
-        user = "greeter";
-        command = lib.getExe pkgs.tuigreet + " --time --remember --remember-session";
+      cursor = {
+        size = 24;
+        theme = "capitaine-cursors";
+      };
+      keyboard = {
+        layout = "us";
       };
     };
+
   };
 
   environment.systemPackages = with pkgs; [

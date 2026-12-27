@@ -116,25 +116,34 @@
             icon = "https://docs.rs/favicon.ico";
             definedAliases = [ "@rs" ];
           };
+
+          std-rs = {
+            urls = [
+              {
+                template = "https://doc.rust-lang.org/stable/std";
+                params = [
+                  {
+                    name = "search";
+                    value = "{searchTerms}";
+                  }
+                ];
+              }
+            ];
+
+            icon = "https://docs.rs/favicon.ico";
+            definedAliases = [ "@std" ];
+          };
         };
       };
 
       settings = {
+        "sidebar.verticalTabs" = true;
         "full-screen-api.warning.timeout" = 0;
         "media.videocontrols.picture-in-picture.video-toggle.enabled" = false;
         "general.autoScroll" = true;
-        "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
         "browser.toolbars.bookmarks.visibility" = "never";
+        "sidebar.main.tools" = "bookmarks,history";
       };
-
-      userChrome = ''
-        #TabsToolbar { display: none !important; }
-        #sidebar-header { display: none !important; }
-        #sidebar-panel-header { display: none !important; }
-        #sidebar-box { padding-inline-start: 0px !important; }
-
-        * { border-radius: 0px !important; }
-      '';
     };
   };
 }

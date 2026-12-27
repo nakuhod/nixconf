@@ -103,15 +103,9 @@ width = 800
 
 [desktop_widgets]
 enabled = false
-schema_version = 2
-widget_order = []
 
-    [desktop_widgets.grid]
-    cell_size = 16
-    major_interval = 4
-    visible = true
-
-    [desktop_widgets.widget]
+[desktop_widgets.widget.clock_main.settings]
+format = "{:%H:%M}"
 
 [dock]
 active_monitor_only = false
@@ -227,6 +221,8 @@ sunset = ""
 
 [lockscreen]
 allow_empty_password = false
+transition = ["crt"]
+transition_duration = 500
 blur_intensity = 0.5
 blurred_desktop = true
 enabled = true
@@ -662,6 +658,7 @@ type = "clock"
 
     [widget.clock.actions]
     middle = "none"
+    right = "exec sh -c '$HOME/.config/noctalia/scripts/clock-rs_wrapper.sh'"
 
 [widget.control-center]
 glyph = "snowflake"

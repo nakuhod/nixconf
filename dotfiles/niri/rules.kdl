@@ -28,3 +28,31 @@ window-rule {
     default-column-width { proportion 1.0; }
     default-window-height { proportion 1.0; }
 }
+
+window-rule {
+    match app-id=r#"^niri.floating.640x480"#
+
+    open-floating true
+    default-column-width { fixed 640; }
+    default-window-height { fixed 480; }
+}
+
+window-rule {
+    match app-id=r#"^niri.floating.1280x960"#
+
+    open-floating true
+    default-column-width { fixed 1280; }
+    default-window-height { fixed 960; }
+}
+
+window-rule {
+    match app-id="^floating_clock$"
+
+    // Open it as floating.
+    open-floating true
+    // Anchor to the top edge of the screen.
+    default-floating-position x=0 y=0 relative-to="top-right"
+
+    default-window-height { proportion 0.25; }
+    default-column-width { proportion 0.25; }
+}

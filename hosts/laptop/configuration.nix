@@ -6,7 +6,7 @@
 
     ../../modules/system.nix
     ../../modules/nvidia.nix
-    ../../modules/hyprland.nix
+    ../../modules/niri.nix
     ../../modules/terminal.nix
     ../../modules/packages.nix
   ];

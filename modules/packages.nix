@@ -8,7 +8,7 @@
     enable = true;
     enableEarlyBootBlocking = false;
     gui = {
-        enable = true;
+      enable = true;
     };
   };
 
@@ -21,8 +21,10 @@
   environment.systemPackages = with pkgs; [
     awww
     blanket
+    clock-rs
     firefox
     gimp
+    halloy
     kdePackages.kclock
     kdePackages.okular
     monero-gui

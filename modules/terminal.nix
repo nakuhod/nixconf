@@ -48,6 +48,7 @@ in
   };
 
   environment.systemPackages = with pkgs; [
+    bat
     btop
     cliphist
     curl
@@ -56,10 +57,12 @@ in
     fastfetch
     fd
     fzf
+    jq
     libnotify
     man-pages
     netcat-gnu
     nmap
+    python3
     shell_scripts.tms
     shell_scripts.tmux-resurrect-pwd
     tealdeer
